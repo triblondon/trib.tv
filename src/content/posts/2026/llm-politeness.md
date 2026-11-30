@@ -7,8 +7,6 @@ tags: ["AI", "LLM"]
 status: unlisted
 ---
 
-_This post was not written by AI_
-
 Just to be clear, I am not the kind of person to insult an LLM or be rude to it.  Actually I have the same problem with rudeness to LLMs as I have with politeness, in that I think we should stop trying to assign emotional self-awareness to what is very sophisticated autocomplete.
 
 LLMs do not behave like real people, even though they are very good at some of the things real people do.  Some of the 'tells' are signs people often point to, such as the prolific use of em-dashes, dichotomies/contrasts ("more X than Y") and sycophantic openings ("you're absolutely right").  Even the use of specific words like "robust" and "delve".  But the most important way in which LLMs do not act like real people is that they **don't get mad at you**.
