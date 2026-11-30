@@ -4,7 +4,7 @@ pubDate: 2026-11-29
 description: I often see people being polite to LLMs.  I think this is a really bad idea.
 author: Andrew Betts
 tags: ["AI", "LLM"]
-status: draft
+status: unlisted
 ---
 
 _This post was not written by AI_
