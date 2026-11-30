@@ -35,7 +35,7 @@ Early on, I saved an instruction in my LLM preferences that it should never refe
 
 There's a popular meme right now of a person lying dead on the floor with a jar of peanut butter and the LLM voice breezily saying something like:
 
-> You're absolutely right, given your known nut allergy, I should not have told you to eat a peanut butter sandwich.  I'm very sorry, and I'll do better next time.
+> You're *absolutely* right. With your known nut allergy, I should not have told you to eat a peanut butter sandwich.  I'm very sorry, and I'll do better next time.
 
 That's funny (or horrifying), but it points to an endemic problem.  We need to understand how LLMs learn, and there's a lot of ways they do that (outside of training a new model): context, prompts, instructions, memories, skills... all different forms of what [Alex Russell](https://infrequently.org/) recently described to me as "putting more stuff at the top".
 
@@ -52,6 +52,8 @@ So what do I say to my fancy autocomplete machine?  Stuff like this:
 
 I'm also a big fan of annotating small parts of the prior response, like a code review.  Given my standing instructions, all I have to do is highlight something in a response and annotate it with "not true", "wrong" or "sus" and the LLM will then work on the cause of the reasoning failure so I can either update my standing instructions, or provide a skill or tool that will avoid that problem in future.
 
-I'm hardly an advanced user of AI - I can't claim to be orchestrating armies of subagents and I don't run antagonistic review agents, maybe I will at some point. But I worry about humanising agents.
+Perhaps there are some exceptions. My friend Adam pointed out that he likes using AI like a 'rubber duck', which in software engineering refers to the practice of explaining a problem to a person you respect and in doing so, figuring out the solution yourself, often without any meaningful contribution from the 'duck'. Interestingly, rubber ducking doesn't really work if you are talking to someone that you don't think can solve your problem. So maybe the only way it can work with AI is if you pretend the AI is a real person, after all.
 
-Please stop pretending your AI is a real person.
+I'm hardly an advanced user of AI - I can't claim to be orchestrating armies of subagents, and I don't run antagonistic review agents. Most other AI users don't do those things either. Yet many already find the ever-present, reasurring LLM an essential part of their lives, and treating it like a person can make for a very engaging and confidence-building experience.
+
+Just be sure you remember: it doesn't like you.
