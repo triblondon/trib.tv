@@ -44,7 +44,7 @@ const fetchData = async (): Promise<LocationResponse> => {
             'Content-Type': 'application/json'
         },
         body: '{}',
-        signal: AbortSignal.timeout(15000)
+        signal: AbortSignal.timeout(2000)
     });
     if (!response.ok) throw new Error(`Home Assistant location request failed: HTTP ${response.status}.`);
 

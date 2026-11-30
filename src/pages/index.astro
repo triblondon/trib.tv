@@ -17,7 +17,18 @@ const allPosts = await getPosts();
 const contentItems = allPosts.slice(0, MAX_POSTS).map(postToContentItem);
 const numPosts = allPosts.length;
 
-const locationData = await getLocationData();
+let locationData;
+try {
+    locationData = await getLocationData();
+} catch {
+    locationData = {
+        countryIso: 'Unknown',
+        currentUtcOffsetHours: undefined,
+        tz: { name: 'Unknown' },
+        pos: null,
+        history: [],
+    };
+}
 
 ---
 
@@ -206,7 +217,7 @@ const locationData = await getLocationData();
             <div><dt>Local time</dt><dd id="local-time" data-utc-offset={locationData.currentUtcOffsetHours}></dd></div>
             <div><dt>Time zone</dt><dd>{locationData.tz.name}</dd></div>
         </dl>
-        <div class="map">
+        {locationData.pos && <div class="map">
             <img 
                 src={`https://trib.tv/mapbox/static/${locationData.pos.lng},${locationData.pos.lat}/1200x450`}
                 width="1200" height="450"
@@ -217,7 +228,7 @@ const locationData = await getLocationData();
                     `https://trib.tv/mapbox/static/${locationData.pos.lng},${locationData.pos.lat}/1200x450 1200w`
                 }
             />
-        </div>
+        </div>}
     </section>
 
     <!-- https://github.com/tony-xlh/MRZ-dataset/tree/gh-pages/benchmark/dataset/Passports -->
