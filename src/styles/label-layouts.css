@@ -1,6 +1,7 @@
 :root {
     --color-label-bg: white;
     --color-label-fg: black;
+    --font-label-data: ui-monospace, monospace;
 }
 
 .label {

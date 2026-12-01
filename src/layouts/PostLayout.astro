@@ -1,109 +1,203 @@
 ---
+/** Article layout with a boarding-pass metadata strip and a continuous reading column. */
+
 import IconList from "../components/label/IconList.astro";
 import BaseLayout from "./BaseLayout.astro";
 import type { ContentItem } from "../types";
 import { slugify } from "../utils/helpers";
+import { formatPostDate } from "../utils/posts";
 
 interface Props {
     entryData: ContentItem;
 }
 
 const { entryData } = Astro.props;
+const [readingMinutes, readingUnit] = entryData.readingTime.split(" ");
 ---
 
 <style>
-.label.label-post {
-    display: grid;
-    grid-template-columns: auto;
-    grid-template-rows: auto;
-    gap: 1px;
-    .divider-straight {
-        height: 12px;
+.label-post {
+    background: var(--color-label-bg);
+    color: var(--color-label-fg);
+}
+
+.post-meta {
+    position: relative;
+    display: flex;
+    margin: 0;
+
+    > div {
+        min-width: 0;
+        padding: 10px clamp(12px, 2vw, 24px);
     }
-    .post-standfirst {
-        font-size: 20px;
+    > div + div {
+        border-inline-start: 1px solid;
+    }
+    dt {
+        font-size: 0.6875rem;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+    }
+    dd {
+        margin: 3px 0 0;
+        font: 0.8125rem/1.45 var(--font-label-data);
+        overflow-wrap: anywhere;
+    }
+
+    /* Align the edge punches with the perforation through the middle of the seam. */
+    &::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -6px;
+        height: 12px;
+        pointer-events: none;
+        background:
+            radial-gradient(circle at left, var(--color-bg) 5px, transparent 6px) left / 6px 12px no-repeat,
+            radial-gradient(circle at right, var(--color-bg) 5px, transparent 6px) right / 6px 12px no-repeat,
+            repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 9px) center / 100% 1px no-repeat;
     }
 }
-@media (min-width: 700px) {
-    .label.label-post {
-        grid-template-columns: minmax(min-content, 30%) auto;
-        grid-template-areas:
-            "pre-divider pre-divider"
-            "title title"
-            "standfirst standfirst"
-            "divider divider"
-            "meta body"
-            "meta foot";
-        .divider {
-            grid-area: divider;
-            height: 12px;
-            background-image: var(--bg-mash-background-image);
-            background-position: var(--bg-mash-background-position);
-            background-size: var(--bg-mash-background-size);
+
+.post-meta time, .post-reading-time dd {
+    text-transform: uppercase;
+}
+
+.post-meta .post-tags {
+    flex: 1;
+
+    dd {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+    }
+}
+
+.post-meta .post-reading-time {
+    margin-inline-start: auto;
+    border-inline-start-style: dashed;
+
+    strong {
+        margin-inline-end: 0.12em;
+        font: 800 2.125rem/1 Manrope, system-ui, sans-serif;
+        letter-spacing: -0.04em;
+    }
+}
+
+.post-reading, .post-foot {
+    width: min(100%, 48rem);
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 40px);
+}
+
+.post-reading {
+    padding-block: 28px 32px;
+    overflow-wrap: anywhere;
+}
+
+.post-title h2 {
+    font-size: clamp(1.625rem, 4vw, 2.6875rem);
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    padding-inline: 0.13em;
+    margin-inline: -0.13em;
+}
+
+.post-standfirst {
+    margin: 16px 0 0;
+    font-size: clamp(1.1875rem, 2.6vw, 1.375rem);
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.post-body {
+    margin-top: 16px;
+
+    > :global(:first-child) {
+        margin-top: 0;
+    }
+    > :global(:last-child) {
+        margin-bottom: 0;
+    }
+}
+
+.post-foot {
+    padding-bottom: 24px;
+
+    p {
+        margin: 0 0 12px;
+        padding-top: 12px;
+        border-top: 1px solid;
+    }
+}
+
+@media (max-width: 699px) {
+    .post-meta {
+        flex-wrap: wrap;
+
+        > div {
+            flex: 1 1 50%;
         }
-        .post-title {
-            grid-area: title;
+        > div:nth-child(odd) {
+            border-inline-start: 0;
         }
-        .post-standfirst {
-            grid-area: standfirst;
+        > div:nth-child(n + 3) {
+            border-block-start: 1px solid;
         }
-        .post-meta {
-            grid-area: meta;
-        }
-        .post-body {
-            grid-area: body;
-        }
-        .post-foot {
-            grid-area: foot;
-        }
+    }
+    .post-meta .post-tags {
+        flex: 1 1 50%;
     }
 }
 </style>
 
 <BaseLayout pageTitle={entryData.title} robots={entryData.isDraft ? ['none'] : []}>
 
-    <section class="label label-post label-edge-top">
-        <div class="post-title padded">
-            <h2>{entryData.title}</h2>
-        </div>
-        <div class="post-standfirst padded">
-            <p>{entryData.description}</p>
-        </div>
-        <div class="divider"></div>
-        <div class="label post-meta">
-            <dl class="label kv-vertical">
-                {entryData.isDraft && (
+    <section class="label-post label-edge-top">
+        <dl class="post-meta">
+            {entryData.isDraft && (
+                <div>
                     <dt>Status</dt>
-                    <dd style="color: red; font-weight: bold">DRAFT</dd>
-                )}
-                {entryData.pubDate && (
-                    <dt>Date</dt>
-                    <dd>{entryData.pubDate.toLocaleString("en-GB", { dateStyle: "long" })}</dd>
-                )}
-                {entryData.tags && entryData.tags.length > 0 && (
-                    <dt>Tags</dt>
-                    <dd>
-                        {entryData.tags.map((tagStr) => <a href={`/topics/${slugify(tagStr)}/`}>{tagStr}</a><br />)}
-                    </dd>
-                )}
+                    <dd style="font-weight: bold">DRAFT</dd>
+                </div>
+            )}
+            {entryData.pubDate && (
+                <div>
+                    <dt>Published</dt>
+                    <dd><time datetime={entryData.pubDate.toISOString().slice(0, 10)}>{formatPostDate(entryData.pubDate)}</time></dd>
+                </div>
+            )}
+            <div>
                 <dt>Length</dt>
                 <dd>{entryData.wordCountString} words</dd>
+            </div>
+            {entryData.tags && entryData.tags.length > 0 && (
+                <div class="post-tags">
+                    <dt>Tags</dt>
+                    <dd>{entryData.tags.map((tag) => <a href={`/topics/${slugify(tag)}/`}>{tag}</a>)}</dd>
+                </div>
+            )}
+            <div class="post-reading-time">
                 <dt>Reading time</dt>
-                <dd>{entryData.readingTime}</dd>
-            </dl>
+                <dd><strong>{readingMinutes}</strong> {readingUnit}</dd>
+            </div>
+        </dl>
+        <div class="post-reading">
+            <header class="post-title"><h2>{entryData.title}</h2></header>
+            {entryData.description && <p class="post-standfirst">{entryData.description}</p>}
+            <div class="post-body rich-text">
+                <slot />
+            </div>
+        </div>
+        <footer class="post-foot">
+            <p>None of my content is written with AI.  I don't have comments enabled on this blog, but if you want to
+            respond feel free to @ me on <a href="https://bsky.app/profile/triblondon.trib.tv">BlueSky</a>, <a href="https://www.linkedin.com/in/andrewbetts/">LinkedIn</a> or <a href="https://www.threads.net/@triblondon">Threads</a>.</p>
             <IconList items={[
                 { icon: "linkedin", href: 'https://www.linkedin.com/shareArticle?mini=true&url=' + Astro.url.toString() },
                 { icon: "bluesky", href: 'https://bsky.app/intent/compose?text=' + Astro.url.toString() },
                 { icon: "instagram", href: 'https://www.instagram.com/?url=' +  Astro.url.toString() },
                 { icon: "reddit", href: 'https://www.reddit.com/submit?url=' +  Astro.url.toString() },
             ]} />
-        </div>
-        <div class="post-body rich-text padded">
-            <slot />
-        </div>
-        <div class="post-foot padded">
-            None of my content is written with AI.  I don't have comments enabled on this blog, but if you want to
-            respond feel free to @ me on <a href="https://bsky.app/profile/triblondon.trib.tv">BlueSky</a>, <a href="https://www.linkedin.com/in/andrewbetts/">LinkedIn</a> or <a href="https://www.threads.net/@triblondon">Threads</a>.
-        </div>
+        </footer>
     </section>
 </BaseLayout>

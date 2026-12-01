@@ -2,6 +2,16 @@ import getReadingTime from 'reading-time';
 import type { ContentItem } from "../types";
 import { getCollection, type CollectionEntry } from 'astro:content';
 
+const postDateFormatter = new Intl.DateTimeFormat('en-GB', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+/** Formats the publication date for article labels and listings. */
+export const formatPostDate = (date: Date): string => postDateFormatter.format(date);
+
 export const getPosts = async (): Promise<CollectionEntry<'posts'>[]> => {
   const allPosts = (await getCollection('posts')).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
