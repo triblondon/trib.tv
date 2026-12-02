@@ -1,0 +1,159 @@
+/* Torn paper and margin tape for Markdown asides in articles. */
+
+.label-post:has(> .post-reading > .post-body > .article-aside) {
+    background: transparent;
+
+    .post-meta, .post-intro, .post-paper, .post-foot {
+        background: var(--color-label-bg);
+    }
+
+    .post-intro, .post-paper, .post-foot {
+        position: relative;
+        z-index: 1;
+    }
+
+    .post-reading, .post-foot {
+        width: 100%;
+    }
+
+    .post-reading {
+        padding: 0;
+    }
+
+    .post-intro {
+        padding: 28px var(--post-reading-inset) 16px;
+    }
+
+    .post-body {
+        margin-top: 0;
+    }
+
+    .post-paper {
+        display: flow-root;
+        padding-inline: var(--post-reading-inset);
+    }
+
+    .post-paper:first-child > :first-child {
+        margin-block-start: 0;
+    }
+
+    .post-paper:last-child > :last-child {
+        margin-block-end: 0;
+    }
+
+    .post-foot {
+        padding-block-start: 32px;
+        padding-inline: var(--post-reading-inset);
+    }
+}
+
+.post-body .article-aside {
+    --aside-tape-width: clamp(35px, 4.4cqi, 39px);
+    --aside-tape-gap: clamp(14px, 2.8cqi, 24px);
+    --aside-tape-inset: calc(2px + var(--aside-tape-width) + var(--aside-tape-gap));
+    --aside-reading-start: var(--aside-tape-inset);
+    position: relative;
+    isolation: isolate;
+    display: flow-root;
+    margin-block: 1em;
+    padding: 22px var(--post-gutter) 22px var(--aside-reading-start);
+    background:
+        var(--color-bg) var(--aside-tape)
+        calc(var(--aside-reading-start) - var(--aside-tape-gap) - var(--aside-tape-width)) top /
+        var(--aside-tape-width) auto repeat-y;
+    color: #c8c8c8;
+    font-size: 14.5px;
+
+    &.aside-info {
+        --aside-tape: url("../assets/images/asides/tape-info.png");
+    }
+
+    &.aside-warning {
+        --aside-tape: url("../assets/images/asides/tape-warning.png");
+    }
+
+    &.aside-hint {
+        --aside-tape: url("../assets/images/asides/tape-hint.png");
+    }
+
+    > :first-child {
+        margin-block-start: 0;
+    }
+
+    > :last-child {
+        margin-block-end: 0;
+    }
+
+    p {
+        font-size: inherit;
+    }
+
+    a:not(:hover, :active, .pressed) {
+        color: #9ac7fa;
+    }
+
+    p code {
+        background: #272727;
+        border-color: #717171;
+    }
+
+    table, th, td, blockquote::before {
+        border-color: currentColor;
+        color: inherit;
+    }
+
+    .tickbox {
+        filter: invert(1);
+    }
+
+    > .aside-title {
+        position: relative;
+        margin-block-end: 15px;
+        font: 700 21px/1.12 "Barlow Condensed", "Arial Narrow", Manrope, sans-serif;
+        letter-spacing: .025em;
+
+        &::before {
+            position: absolute;
+            inset-inline-end: calc(100% + 5px);
+            inset-block-start: calc(.56em - .5px);
+            inline-size: calc(var(--aside-tape-gap) - 5px);
+            block-size: 1px;
+            background: #e3e3e3;
+            content: "";
+        }
+    }
+}
+
+.post-body > .article-aside {
+    --aside-tear-height: clamp(35px, 6cqi, 54px);
+    --aside-tear-overlap: calc(var(--aside-tear-height) * .43);
+    --aside-reading-start: max(var(--post-reading-inset), var(--aside-tape-inset));
+    margin: 0;
+    padding-block: calc(var(--aside-tear-height) * .27 + 26px);
+    padding-inline-end: var(--post-reading-inset);
+    background-color: transparent;
+
+    /* The paper covers the scan up to the point where it starts to fade. */
+    &::before, &::after {
+        position: absolute;
+        z-index: -1;
+        inset-inline: 0;
+        height: var(--aside-tear-height);
+        background:
+            linear-gradient(var(--color-label-bg) 43%, transparent 58%),
+            url("../assets/images/asides/paper-edge.webp");
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        pointer-events: none;
+        content: "";
+    }
+
+    &::before {
+        inset-block-start: calc(-1 * var(--aside-tear-overlap));
+    }
+
+    &::after {
+        inset-block-end: calc(-1 * var(--aside-tear-overlap));
+        transform: rotate(180deg);
+    }
+}

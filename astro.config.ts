@@ -3,7 +3,7 @@ import remarkDirective from 'remark-directive';
 import { remarkYouTube } from './src/plugins/remark-youtube';
 import { remarkFigureFromContainerDirective, remarkFigureFromParagraph } from './src/plugins/remark-figure';
 import { remarkRelativeImagePaths } from './src/plugins/remark-relative-image-paths';
-import { remarkAside } from './src/plugins/remark-aside';
+import { rehypeArticlePaper, remarkAside } from './src/plugins/remark-aside';
 //import fixupImageDpi from './src/plugins/astro-image-dpi';
 
 import mdx from '@astrojs/mdx';
@@ -25,6 +25,7 @@ export default defineConfig({
       remarkRelativeImagePaths,
       remarkTickList
     ],
+    rehypePlugins: [rehypeArticlePaper],
     shikiConfig: {
       theme: 'github-dark-high-contrast',  // everforest-dark, github-dark-high-contrast, nord
     },

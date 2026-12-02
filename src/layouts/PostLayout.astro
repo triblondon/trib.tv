@@ -6,6 +6,7 @@ import BaseLayout from "./BaseLayout.astro";
 import type { ContentItem } from "../types";
 import { slugify } from "../utils/helpers";
 import { formatPostDate } from "../utils/posts";
+import "../styles/article-asides.css";
 
 interface Props {
     entryData: ContentItem;
@@ -17,6 +18,10 @@ const [readingMinutes, readingUnit] = entryData.readingTime.split(" ");
 
 <style>
 .label-post {
+    --post-reading-width: 48rem;
+    --post-gutter: clamp(16px, 4vw, 40px);
+    --post-reading-inset: max(var(--post-gutter), calc((100cqi - var(--post-reading-width)) / 2 + var(--post-gutter)));
+    container-type: inline-size;
     background: var(--color-label-bg);
     color: var(--color-label-fg);
 }
@@ -85,9 +90,9 @@ const [readingMinutes, readingUnit] = entryData.readingTime.split(" ");
 }
 
 .post-reading, .post-foot {
-    width: min(100%, 48rem);
+    width: min(100%, var(--post-reading-width));
     margin-inline: auto;
-    padding-inline: clamp(16px, 4vw, 40px);
+    padding-inline: var(--post-gutter);
 }
 
 .post-reading {
@@ -183,8 +188,10 @@ const [readingMinutes, readingUnit] = entryData.readingTime.split(" ");
             </div>
         </dl>
         <div class="post-reading">
-            <header class="post-title"><h2>{entryData.title}</h2></header>
-            {entryData.description && <p class="post-standfirst">{entryData.description}</p>}
+            <div class="post-intro">
+                <header class="post-title"><h2>{entryData.title}</h2></header>
+                {entryData.description && <p class="post-standfirst">{entryData.description}</p>}
+            </div>
             <div class="post-body rich-text">
                 <slot />
             </div>
